@@ -80,6 +80,6 @@ input:focus { outline: 2px solid rgba(194,69,106,.22); border-color: var(--accen
 
 .settings { display: grid; gap: 10px; }
 .settings p { margin: 0; }
-.sub-link { display: inline-block; margin-top: 12px; font-size: 13px; color: var(--accent); text-decoration: none; font-weight: 600; }
+.sub-link { display: block; text-align: center; margin-top: 4px; font-size: 13px; color: var(--accent); text-decoration: none; font-weight: 600; }
 .settings hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; width: 100%; }
 .row2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
