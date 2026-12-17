@@ -1,7 +1,7 @@
 /**
  * 주기 캘린더 — Apps Script 백엔드 (배포 방법: SETUP.md)
  * 기록(월경)과 예측(월경 예상·가임기·배란일)을 모두 전용 구글 캘린더의 종일 일정으로 둔다.
- * 스크립트 속성: PIN(필수, 직접 넣음), CAL_ID·SETTINGS(자동)
+ * 스크립트 속성: PIN(선택, 넣으면 PIN이 맞아야 동작), CAL_ID·SETTINGS(자동)
  */
 const CAL_NAME = '월경 캘린더';
 const COLORS = {
@@ -40,7 +40,7 @@ function props() { return PropertiesService.getScriptProperties(); }
 
 function checkPin(pin) {
   const real = props().getProperty('PIN');
-  if (!real) throw new Error('서버에 PIN이 설정되지 않았습니다 (SETUP.md 3번)');
+  if (!real) return; // PIN을 안 쓰기로 함. 스크립트 속성에 PIN을 넣으면 다시 잠긴다.
   if (String(pin) !== real) throw new Error('PIN이 맞지 않습니다');
 }
 

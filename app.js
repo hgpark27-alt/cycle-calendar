@@ -4,11 +4,10 @@ const $ = (id) => document.getElementById(id);
 const AHEAD = 6; // 구글 캘린더에 넣을 주기 수
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 const DEMO = new URLSearchParams(location.search).has('demo');
+const API_URL = 'https://script.google.com/macros/s/AKfycbxEy9-JA-w9SvhFH84tw0PirkFrmxF-AMPRjB0aLQJKTQ7wrBSA2sYKvIC4Zhnnbac3/exec';
 
 const state = {
   records: [], settings: {}, calendarId: '',
-  url: localStorage.getItem('cc.url') || '',
-  pin: localStorage.getItem('cc.pin') || '',
   month: null, editId: null,
 };
 
@@ -24,11 +23,10 @@ function showMsg(text, ok) { const m = $('msg'); m.textContent = text; m.classNa
 // ---- 서버 ----
 async function api(action, data) {
   if (DEMO) return demoApi(action, data);
-  if (!state.url || !state.pin) throw new Error('설정에서 서버 주소와 PIN을 넣어 주세요');
-  const r = await fetch(state.url, {
+  const r = await fetch(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // 사전 확인 요청 없이 Apps Script로 보냄
-    body: JSON.stringify({ ...data, action, pin: state.pin }),
+    body: JSON.stringify({ ...data, action }),
   });
   const j = await r.json();
   if (!j.ok) throw new Error(j.error || '서버 오류');
@@ -123,8 +121,6 @@ function renderSettings() {
   $('sPeriod').value = state.settings.period || '';
   $('sCycle').placeholder = `자동 ${s.auto.cycle || 28}`;
   $('sPeriod').placeholder = `자동 ${s.auto.period || 5}`;
-  $('sUrl').value = state.url;
-  $('sPin').value = state.pin;
   $('calId').textContent = state.calendarId ? `구글 캘린더 ID: ${state.calendarId}` : '';
 }
 
@@ -197,15 +193,6 @@ $('saveSettings').addEventListener('click', async () => {
   await change('saveSettings', { settings }, '주기를 저장했습니다');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
-$('saveConn').addEventListener('click', async () => {
-  state.url = $('sUrl').value.trim();
-  state.pin = $('sPin').value.trim();
-  localStorage.setItem('cc.url', state.url);
-  localStorage.setItem('cc.pin', state.pin);
-  showMsg('');
-  await load();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
 $('resync').addEventListener('click', async () => {
   await change('load', {}, '구글 캘린더에 다시 반영했습니다');
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -236,6 +223,5 @@ function demoApi(action, data) {
   const cache = JSON.parse(localStorage.getItem('cc.cache') || 'null');
   if (cache && !DEMO) Object.assign(state, cache);
   render();
-  if (DEMO || (state.url && state.pin)) load();
-  else { setSync('연결 전'); $('statusText').textContent = '설정에서 서버를 연결해 주세요'; }
+  load();
 })();
