@@ -14,7 +14,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 'Pre
 button, input { font: inherit; color: inherit; }
 
 .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: rgba(243,244,246,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.logo { height: 30px; width: auto; display: block; }
+.logo { height: 28px; width: auto; display: block; }
 .app-name { font-weight: 700; color: var(--ink); padding-left: 10px; border-left: 1px solid var(--line); }
 .badge { margin-left: auto; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #e9ebef; color: var(--sub); white-space: nowrap; }
 .badge.ok { background: #e6eef8; color: var(--accent); }
