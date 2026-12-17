@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주기 캘린더</title>
+<link rel="icon" href="icon-64.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="주기 캘린더">
+<meta name="theme-color" content="#f3f4f6">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="logo.png" alt="Rodrigo IT Solutions">
+  <span class="app-name">주기 캘린더</span>
+  <span id="sync" class="badge">연결 전</span>
+</header>
+
+<main>
+  <section class="panel today">
+    <div class="today-head">
+      <div>
+        <div id="todayDate" class="muted"></div>
+        <h1 id="statusText">불러오는 중</h1>
+      </div>
+    </div>
+    <dl id="nextInfo" class="next"></dl>
+    <div class="actions">
+      <button id="btnRecord" class="btn">월경일 기록</button>
+      <button id="btnStart" class="btn primary">오늘 월경 시작</button>
+    </div>
+    <form id="recForm" class="rec-form" hidden>
+      <div class="form-title" id="formTitle">월경일 기록</div>
+      <label>시작일 <input type="date" id="fStart" required></label>
+      <label>종료일 <input type="date" id="fEnd" required></label>
+      <div class="form-btns">
+        <button type="button" id="fDelete" class="btn danger" hidden>삭제</button>
+        <span class="grow"></span>
+        <button type="button" id="fCancel" class="btn">취소</button>
+        <button type="submit" class="btn primary">저장</button>
+      </div>
+    </form>
+    <p id="msg" class="msg" hidden></p>
+  </section>
+
+  <h2 class="sec">달력</h2>
+  <section class="panel cal">
+    <div class="cal-head">
+      <button id="prevM" class="icon-btn" aria-label="이전 달">‹</button>
+      <strong id="monthTitle"></strong>
+      <button id="nextM" class="icon-btn" aria-label="다음 달">›</button>
+      <button id="thisM" class="link-btn">오늘</button>
+    </div>
+    <div class="grid dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+    <div id="grid" class="grid days"></div>
+    <div class="legend">
+      <span><i class="k-period"></i>월경</span>
+      <span><i class="k-pred-period"></i>월경 예상</span>
+      <span><i class="k-fertile"></i>가임기</span>
+      <span><i class="k-ovulation"></i>배란일</span>
+    </div>
+  </section>
+
+  <h2 class="sec">기록</h2>
+  <section class="panel">
+    <ul id="recList" class="rec-list"></ul>
+  </section>
+
+  <h2 class="sec">설정</h2>
+  <section class="panel settings">
+    <div class="row2">
+      <label>평균 주기(일) <input type="number" id="sCycle" min="15" max="60" inputmode="numeric"></label>
+      <label>월경 기간(일) <input type="number" id="sPeriod" min="1" max="15" inputmode="numeric"></label>
+    </div>
+    <p class="muted small">비워 두면 기록으로 자동 계산합니다.</p>
+    <button id="saveSettings" class="btn">주기 저장</button>
+    <hr>
+    <label>서버 주소 <input type="url" id="sUrl" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    <label>PIN <input type="password" id="sPin" inputmode="numeric" autocomplete="off"></label>
+    <div class="form-btns">
+      <button id="saveConn" class="btn primary">연결</button>
+      <button id="resync" class="btn">구글 캘린더에 다시 반영</button>
+    </div>
+    <p id="calId" class="muted small"></p>
+  </section>
+</main>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
