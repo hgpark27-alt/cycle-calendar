@@ -213,7 +213,7 @@ function demoApi(action, data) {
   if (action === 'deleteRecord') demoData.records = demoData.records.filter((r) => r.id !== data.id);
   if (action === 'saveSettings') demoData.settings = data.settings;
   if (action === 'syncPredictions') return Promise.resolve({ ok: true });
-  return Promise.resolve({ ok: true, records: demoData.records.map((r) => ({ ...r })), settings: demoData.settings, calendarId: 'demo' });
+  return Promise.resolve({ ok: true, records: demoData.records.map((r) => ({ ...r })), settings: demoData.settings, calendarId: '4b9c15c5a0e715482c08ecf5b10482391754fd997bb4fe7d5b3615cb5991b31c@group.calendar.google.com' });
 }
 
 // ---- 시작 ----
