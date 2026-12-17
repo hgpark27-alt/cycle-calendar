@@ -12,6 +12,25 @@ const COLORS = {
 };
 const PRED_KINDS = ['pred-period', 'fertile', 'ovulation'];
 
+// 아이폰 구독용 iCal: webcal://…/exec?ics=1 (PIN을 넣었으면 &pin=…)
+function doGet(e) {
+  const p = e.parameter || {};
+  if (!p.ics) return ContentService.createTextOutput('ok');
+  checkPin(p.pin);
+  const stamp = Utilities.formatDate(new Date(), 'UTC', "yyyyMMdd'T'HHmmss'Z'");
+  const d8 = (d) => Utilities.formatDate(d, 'Asia/Seoul', 'yyyyMMdd');
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Rodrigo IT Solutions//Cycle Calendar//KO',
+    'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + CAL_NAME, 'X-WR-TIMEZONE:Asia/Seoul',
+    'REFRESH-INTERVAL;VALUE=DURATION:PT1H', 'X-PUBLISHED-TTL:PT1H'];
+  eventsOf(['period'].concat(PRED_KINDS)).forEach((ev) => {
+    lines.push('BEGIN:VEVENT', 'UID:' + ev.getId(), 'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + d8(ev.getAllDayStartDate()), 'DTEND;VALUE=DATE:' + d8(ev.getAllDayEndDate()),
+      'SUMMARY:' + ev.getTitle(), 'TRANSP:TRANSPARENT', 'END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  return ContentService.createTextOutput(lines.join('\r\n') + '\r\n').setMimeType(ContentService.MimeType.ICAL);
+}
+
 function doPost(e) {
   let out;
   try {

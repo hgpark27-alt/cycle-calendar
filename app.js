@@ -7,7 +7,7 @@ const DEMO = new URLSearchParams(location.search).has('demo');
 const API_URL = 'https://script.google.com/macros/s/AKfycbxEy9-JA-w9SvhFH84tw0PirkFrmxF-AMPRjB0aLQJKTQ7wrBSA2sYKvIC4Zhnnbac3/exec';
 
 const state = {
-  records: [], settings: {}, calendarId: '',
+  records: [], settings: {},
   month: null, editId: null,
 };
 
@@ -36,8 +36,7 @@ async function api(action, data) {
 function applyLoad(j) {
   state.records = j.records || [];
   state.settings = j.settings || {};
-  state.calendarId = j.calendarId || '';
-  localStorage.setItem('cc.cache', JSON.stringify({ records: state.records, settings: state.settings, calendarId: state.calendarId }));
+  localStorage.setItem('cc.cache', JSON.stringify({ records: state.records, settings: state.settings }));
   render();
 }
 
@@ -121,7 +120,6 @@ function renderSettings() {
   $('sPeriod').value = state.settings.period || '';
   $('sCycle').placeholder = `자동 ${s.auto.cycle || 28}`;
   $('sPeriod').placeholder = `자동 ${s.auto.period || 5}`;
-  $('calId').textContent = state.calendarId ? `구글 캘린더 ID: ${state.calendarId}` : '';
 }
 
 // ---- 기록 입력 ----
@@ -213,8 +211,11 @@ function demoApi(action, data) {
   if (action === 'deleteRecord') demoData.records = demoData.records.filter((r) => r.id !== data.id);
   if (action === 'saveSettings') demoData.settings = data.settings;
   if (action === 'syncPredictions') return Promise.resolve({ ok: true });
-  return Promise.resolve({ ok: true, records: demoData.records.map((r) => ({ ...r })), settings: demoData.settings, calendarId: '4b9c15c5a0e715482c08ecf5b10482391754fd997bb4fe7d5b3615cb5991b31c@group.calendar.google.com' });
+  return Promise.resolve({ ok: true, records: demoData.records.map((r) => ({ ...r })), settings: demoData.settings });
 }
+
+// 사파리에서 누르면 아이폰 캘린더 구독 창이 뜬다.
+$('subLink').href = API_URL.replace(/^https:/, 'webcal:') + '?ics=1';
 
 // ---- 시작 ----
 (function init() {
