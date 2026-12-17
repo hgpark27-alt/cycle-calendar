@@ -42,13 +42,14 @@
     return out;
   }
 
+  // 구글·아이폰 캘린더 일정 이름은 꽃으로 돌려 말한다: 🌹 월경(기록, 서버가 붙임) 🌷 월경 예상 🌼 가임기 🌸 배란일
   function calendarEvents(recs, settings, count) {
     const ev = [];
     for (const p of predict(recs, settings, count)) {
       if (p.fertile.start <= p.fertile.end)
-        ev.push({ kind: 'fertile', title: '가임기', start: p.fertile.start, endExclusive: addDays(p.fertile.end, 1) });
-      ev.push({ kind: 'ovulation', title: '배란일', start: p.ovulation, endExclusive: addDays(p.ovulation, 1) });
-      ev.push({ kind: 'pred-period', title: '월경 예상', start: p.period.start, endExclusive: addDays(p.period.end, 1) });
+        ev.push({ kind: 'fertile', title: '🌼', start: p.fertile.start, endExclusive: addDays(p.fertile.end, 1) });
+      ev.push({ kind: 'ovulation', title: '🌸', start: p.ovulation, endExclusive: addDays(p.ovulation, 1) });
+      ev.push({ kind: 'pred-period', title: '🌷', start: p.period.start, endExclusive: addDays(p.period.end, 1) });
     }
     return ev;
   }

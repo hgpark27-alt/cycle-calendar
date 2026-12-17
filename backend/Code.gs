@@ -3,7 +3,8 @@
  * 기록(월경)과 예측(월경 예상·가임기·배란일)을 모두 전용 구글 캘린더의 종일 일정으로 둔다.
  * 스크립트 속성: PIN(선택, 넣으면 PIN이 맞아야 동작), CAL_ID·SETTINGS(자동)
  */
-const CAL_NAME = '월경 캘린더';
+const CAL_NAME = '꽃 달력';
+const PERIOD_TITLE = '🌹'; // 월경 기록. 일정에는 꽃으로만 쓴다
 const COLORS = {
   'period': CalendarApp.EventColor.RED,         // 월경(기록)
   'pred-period': CalendarApp.EventColor.PALE_RED, // 월경 예상
@@ -85,7 +86,10 @@ function eventsOf(kinds) {
 }
 
 function load() {
+  const c = cal();
+  if (c.getName() !== CAL_NAME) c.setName(CAL_NAME); // 예전 이름(월경 캘린더)을 바꾼다
   const records = eventsOf(['period']).map((ev) => {
+    if (ev.getTitle() !== PERIOD_TITLE) ev.setTitle(PERIOD_TITLE); // 예전 이름(월경)을 꽃으로
     const endEx = ev.getAllDayEndDate();
     endEx.setDate(endEx.getDate() - 1);
     return { id: ev.getId(), start: ymd(ev.getAllDayStartDate()), end: ymd(endEx) };
@@ -102,7 +106,7 @@ function addRecord(start, end) {
     throw new Error('날짜가 올바르지 않습니다');
   const endEx = toDate(end);
   endEx.setDate(endEx.getDate() + 1);
-  const ev = cal().createAllDayEvent('월경', toDate(start), endEx);
+  const ev = cal().createAllDayEvent(PERIOD_TITLE, toDate(start), endEx);
   ev.setTag('kind', 'period');
   ev.setColor(COLORS['period']);
 }

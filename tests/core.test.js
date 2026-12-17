@@ -53,12 +53,12 @@ test('짧은 주기에서 가임기가 월경과 겹치지 않음', () => {
   assert.strictEqual(p[0].fertile.start, '2026-11-08');
 });
 
-test('캘린더 일정 목록: 종료일은 다음 날(구글 종일 일정 규칙)', () => {
+test('캘린더 일정 목록: 이름은 꽃 이모티콘, 종료일은 다음 날(구글 종일 일정 규칙)', () => {
   const ev = C.calendarEvents(recs, {}, 1);
   assert.deepStrictEqual(ev, [
-    { kind: 'fertile', title: '가임기', start: '2026-12-01', endExclusive: '2026-12-08' },
-    { kind: 'ovulation', title: '배란일', start: '2026-12-05', endExclusive: '2026-12-06' },
-    { kind: 'pred-period', title: '월경 예상', start: '2026-12-19', endExclusive: '2026-12-26' },
+    { kind: 'fertile', title: '🌼', start: '2026-12-01', endExclusive: '2026-12-08' },
+    { kind: 'ovulation', title: '🌸', start: '2026-12-05', endExclusive: '2026-12-06' },
+    { kind: 'pred-period', title: '🌷', start: '2026-12-19', endExclusive: '2026-12-26' },
   ]);
 });
 
