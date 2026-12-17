@@ -102,6 +102,22 @@ function renderToday() {
     <dt>가임기</dt><dd>${span(p.fertile.start, p.fertile.end)}</dd>
     <dt>평균</dt><dd>주기 ${s.cycle}일 · 기간 ${s.period}일${state.settings.cycle || state.settings.period ? ' (직접 지정)' : ''}</dd>` : '';
   $('btnStart').disabled = st.kind === 'period';
+  renderWeek(t);
+}
+
+const LABEL = { 'period': '월경', 'pred-period': '월경 예상', 'fertile': '가임기', 'ovulation': '배란일' };
+// 이번 주(일~토) 7일. 구간이 시작하는 날에만 이름표를 단다.
+let lastWeek = '';
+function renderWeek(t) {
+  const map = C.dayMap(state.records, state.settings, AHEAD);
+  const sun = C.addDays(t, -new Date(+t.slice(0, 4), +t.slice(5, 7) - 1, +t.slice(8, 10)).getDay());
+  let html = '';
+  for (let i = 0; i < 7; i++) {
+    const d = C.addDays(sun, i), k = map[d], prev = map[C.addDays(d, -1)];
+    const tag = k && (i === 0 || prev !== k || k === 'ovulation') ? `<span class="tag k-${k}">${LABEL[k]}</span>` : '<span class="tag"></span>';
+    html += `<div class="wd${d === t ? ' today' : ''}" style="--d:${i}"><span class="w">${DOW[i]}</span><span class="n">${+d.slice(8, 10)}</span>${tag}</div>`;
+  }
+  if (html !== lastWeek) $('week').innerHTML = lastWeek = html; // 같으면 다시 그리지 않아 등장 효과가 두 번 돌지 않는다
 }
 
 function renderCal() {
@@ -112,7 +128,6 @@ function renderCal() {
   const startStr = `${y}-${pad(m + 1)}-01`;
   const gridStart = C.addDays(startStr, -first.getDay());
   const t = todayStr();
-  const label = { 'period': '월경', 'pred-period': '월경 예상', 'fertile': '가임기', 'ovulation': '배란일' };
   let html = '';
   for (let i = 0; i < 42; i++) {
     const d = C.addDays(gridStart, i);
@@ -122,7 +137,7 @@ function renderCal() {
     // 배란일은 가임기 안에 끼어 있으므로 가임기 막대를 끊지 않는다.
     const same = (x) => x === k || (k === 'fertile' && x === 'ovulation');
     const s = k === 'ovulation' || !same(prev), e = k === 'ovulation' || !same(next);
-    const bar = k ? `<div class="bar k-${k}${s ? ' s' : ''}${e ? ' e' : ''}">${s ? label[k] : '&nbsp;'}</div>` : '';
+    const bar = k ? `<div class="bar k-${k}${s ? ' s' : ''}${e ? ' e' : ''}">${s ? LABEL[k] : '&nbsp;'}</div>` : '';
     html += `<div class="day${+d.slice(5, 7) !== m + 1 ? ' out' : ''}${d === t ? ' today' : ''}"><span class="n">${+d.slice(8, 10)}</span>${bar}</div>`;
   }
   $('grid').innerHTML = html;
@@ -275,7 +290,7 @@ $('subLink').href = API_URL.replace(/^https:/, 'webcal:') + '?ics=1';
   // 처음 열 때 칸들이 차례로 떠오른다(한 번만).
   [...document.querySelectorAll('main > *')].forEach((el, i) => el.style.setProperty('--i', Math.min(i, 8)));
   document.body.classList.add('intro');
-  setTimeout(() => document.body.classList.remove('intro'), 900);
+  setTimeout(() => document.body.classList.remove('intro'), 1500);
   // 저장된 기록이 없으면 불러오는 동안 뼈대를 반짝인다.
   if (!state.records.length && !DEMO) {
     $('statusText').className = 'sk';
