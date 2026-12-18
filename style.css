@@ -22,7 +22,12 @@ button, input { font: inherit; color: inherit; }
 
 /* 머리글 */
 .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 18px 10px; background: rgba(247,245,252,.86); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); }
-.logo { height: 26px; width: auto; display: block; }
+/* 로고: 무늬·Rodrigo는 그림, IT Solutions는 글자라 작아져도 읽힌다 */
+.brand { display: inline-flex; align-items: center; gap: 6px; line-height: 1; flex: none; }
+.brand-mark { height: 26px; display: block; }
+.brand-text { display: flex; flex-direction: column; gap: 2px; }
+.brand-word { height: 15px; display: block; }
+.brand-sub { font-size: 10px; font-weight: 600; letter-spacing: .06em; color: #6b6e73; white-space: nowrap; }
 .app-name { font-weight: 700; color: var(--ink); padding-left: 10px; border-left: 1px solid var(--line); font-size: 15px; }
 .badge { margin-left: auto; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--neutral); color: var(--sub); white-space: nowrap; }
 .badge.ok { background: var(--accent-soft); color: var(--accent-ink); }
